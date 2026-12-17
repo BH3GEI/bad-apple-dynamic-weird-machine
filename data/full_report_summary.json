@@ -1,0 +1,1571 @@
+{
+  "mode": "full",
+  "platform": "Darwin arm64",
+  "os_label": "macOS ARM64 ASLR (Apple M4)",
+  "start_frame": 0,
+  "count": 6570,
+  "resolution": [
+    320,
+    240
+  ],
+  "model": "Kimi K2.8 Preview (kimi-for-coding)",
+  "exact_matches": 6570,
+  "total_writes": 6570,
+  "disruption_count": 20,
+  "heal_count": 21,
+  "total_attempts": 21,
+  "retry_count": 0,
+  "avg_latency_ms": 7594.5,
+  "max_latency_ms": 12950.1,
+  "heal_events": [
+    {
+      "event": "COLD_START_DISCOVERY (initial ASLR heap)",
+      "prev_error": "NONE (cold start, no prior primitive chain)",
+      "pid": 54576,
+      "anchor_va": "0x1031e5cc0",
+      "pie_main_va": "0x1029ac598",
+      "resolved_slab_va": "0xc6f004230",
+      "snap_meta": {
+        "pid": "54576",
+        "gen": "1",
+        "prof": "0",
+        "region": "heap",
+        "slab": "0xc6f004230"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 7,
+        "profile_id": 0,
+        "generation": 1,
+        "summary": "Slot 7 is active with profile 0; its +24 direct pointer leads to SlabDescP0, whose +24 pointer is the pixel base.",
+        "summary_zh": "定位槽7并确认配置0，两次解引用依次获得描述符地址和像素基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 312",
+          "DEREF_CUR 24",
+          "DEREF_CUR 24"
+        ],
+        "geom": {
+          "row_stride": 40,
+          "row_prefix": 0,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7633.8,
+          "usage": {
+            "prompt_tokens": 2806,
+            "completion_tokens": 761,
+            "total_tokens": 3567,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 590
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 7,\n  \"profile_id\": 0,\n  \"generation\": 1,\n  \"summary\": \"Slot 7 is active with profile 0; its +24 direct pointer leads to SlabDescP0, whose +24 pointer is the pixel base.\",\n  \"summary_zh\": \"定位槽7并确认配置0，两次解引用依次获得描述符地址和像素基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 312\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 24\"\n  ],\n  \"geom\": {\n    \"row_stride\": 40,\n    \"row_prefix\": 0,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x1031e5cc0",
+            "ADD_CUR 312 -> OK CUR=0x1031e5df8",
+            "DEREF_CUR 24 -> OK CUR=0x1031e5720",
+            "DEREF_CUR 24 -> OK CUR=0xc6f004230",
+            "SET_GEOM 40 0 00 -> OK GEOM stride=40 prefix=0 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0xc6f004230 geom_match=1 churn=50165",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7633.8,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d530\n  + 16: 0x0000000000000001\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=0 cookie=0xc9316dcb466a5977 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x993566e7a581d2c3 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=0 cookie=0xf790247a8df4c4ee desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0x17522735d2fb00df desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=0 cookie=0xc38237dad41d6a00 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x03e14e7dcf555868 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=0 cookie=0x790efbb87a25c0a1 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0xac710e01 profile_id=0 gen=1 cookie=0x0116e307e074914b desc_field=0x00000001031e5720 cksum=0x0000000159440d7b",
+      "raw_hex_head": "31565f5248434e4130d50000000000000100000000000000000000000000000000e0a15700000000000000000000000077596a46cb6d31c9dec0addedec0adde",
+      "rel_frame": 0,
+      "frame_id": 0,
+      "kind": "COLD_START",
+      "label_zh": "冷启动 · AI 首次解析 ASLR 堆布局 (P0)"
+    },
+    {
+      "event": "ASLR_RESTART (target switched to profile=1, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc7f6 reason=SIGSEGV_UNMAPPED",
+      "pid": 54600,
+      "anchor_va": "0x104c85cc0",
+      "pie_main_va": "0x10457c598",
+      "resolved_slab_va": "0x936c042d0",
+      "snap_meta": {
+        "pid": "54600",
+        "gen": "1",
+        "prof": "1",
+        "region": "heap",
+        "slab": "0x936c042d0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 1,
+        "profile_id": 1,
+        "generation": 1,
+        "summary": "Slot 1 is active; its cookie unmasks the SlabDescP1 pointer, and the descriptor's inner cookie unmasks encoded_pixels to reach pixels_base.",
+        "summary_zh": "定位活跃槽位1，用cookie异或解码描述符，再解码内层指针得到画布地址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 72",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 1 8",
+          "DEREF_XOR 32 1"
+        ],
+        "geom": {
+          "row_stride": 48,
+          "row_prefix": 4,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 8346.4,
+          "usage": {
+            "prompt_tokens": 2835,
+            "completion_tokens": 1038,
+            "total_tokens": 3873,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 842
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 1,\n  \"profile_id\": 1,\n  \"generation\": 1,\n  \"summary\": \"Slot 1 is active; its cookie unmasks the SlabDescP1 pointer, and the descriptor's inner cookie unmasks encoded_pixels to reach pixels_base.\",\n  \"summary_zh\": \"定位活跃槽位1，用cookie异或解码描述符，再解码内层指针得到画布地址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 72\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 1 8\",\n    \"DEREF_XOR 32 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 48,\n    \"row_prefix\": 4,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104c85cc0",
+            "ADD_CUR 72 -> OK CUR=0x104c85d08",
+            "LOAD_REG 0 16 -> OK R0=0xf90ace1f42f6a945",
+            "DEREF_XOR 24 0 -> OK CUR=0x104c85720",
+            "LOAD_REG 1 8 -> OK R1=0x3a29904d43c25d8c",
+            "DEREF_XOR 32 1 -> OK CUR=0x936c042d0",
+            "SET_GEOM 48 4 00 -> OK GEOM stride=48 prefix=4 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x936c042d0 geom_match=1 churn=54800",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 8346.4,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d548\n  + 16: 0x0000000000000001\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=0 cookie=0xe1485b17775c2272 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0xac710e01 profile_id=1 gen=1 cookie=0xf90ace1f42f6a945 desc_field=0xf90ace1e463efe65 cksum=0xf90ace1e1c64a43e\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=0 cookie=0xe74e465eb2829f6c desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0x0f48b9b1a1ad5216 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=0 cookie=0xad123ede92af08b0 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0xbc74a5b09bc19966 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=0 cookie=0x8243ddd0fdfc94ed desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0x2e26bb96d628fadf desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4148d50000000000000100000000000000000000000000000000e0a15700000000000000000000000072225c77175b48e1dec0addedec0adde",
+      "rel_frame": 180,
+      "frame_id": 180,
+      "kind": "ASLR_RESTART",
+      "label_zh": "进程重启 · ASLR 刷新 (P1 XOR)"
+    },
+    {
+      "event": "HEAP_BURST (target switched to profile=2, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0x5f0f6ddf5667823c reason=SIGSEGV_UNMAPPED",
+      "pid": 54600,
+      "anchor_va": "0x104c85cc0",
+      "pie_main_va": "0x10457c598",
+      "resolved_slab_va": "0x1045a41e0",
+      "snap_meta": {
+        "pid": "54600",
+        "gen": "2",
+        "prof": "2",
+        "region": "mmap",
+        "slab": "0x1045a41e0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 4,
+        "profile_id": 2,
+        "generation": 2,
+        "summary": "Slot 4 points to ArenaHubP2, whose descriptor supplies an encoded pixel pointer that is XOR-decoded with mask_cookie.",
+        "summary_zh": "本轮定位槽4，经Hub和描述符两级解引用，再异或解码得到像素基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 192",
+          "DEREF_CUR 24",
+          "DEREF_CUR 16",
+          "LOAD_REG 0 8",
+          "DEREF_XOR 16 0"
+        ],
+        "geom": {
+          "row_stride": 64,
+          "row_prefix": 8,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7119.1,
+          "usage": {
+            "prompt_tokens": 2841,
+            "completion_tokens": 753,
+            "total_tokens": 3594,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 567
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 4,\n  \"profile_id\": 2,\n  \"generation\": 2,\n  \"summary\": \"Slot 4 points to ArenaHubP2, whose descriptor supplies an encoded pixel pointer that is XOR-decoded with mask_cookie.\",\n  \"summary_zh\": \"本轮定位槽4，经Hub和描述符两级解引用，再异或解码得到像素基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 192\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 16\",\n    \"LOAD_REG 0 8\",\n    \"DEREF_XOR 16 0\"\n  ],\n  \"geom\": {\n    \"row_stride\": 64,\n    \"row_prefix\": 8,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104c85cc0",
+            "ADD_CUR 192 -> OK CUR=0x104c85d80",
+            "DEREF_CUR 24 -> OK CUR=0x104c85740",
+            "DEREF_CUR 16 -> OK CUR=0x104c85720",
+            "LOAD_REG 0 8 -> OK R0=0x263434648c8a0b6e",
+            "DEREF_XOR 16 0 -> OK CUR=0x1045a41e0",
+            "SET_GEOM 64 8 00 -> OK GEOM stride=64 prefix=8 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x1045a41e0 geom_match=1 churn=102360",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7119.1,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d548\n  + 16: 0x0000d94000000002\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=1 cookie=0x6efcf33a3d23120e desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x81a2ad0188ca43ea desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=1 cookie=0xce17d0a8f26661fd desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0xd4a11e432eba627b desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0xac710e01 profile_id=2 gen=2 cookie=0x9ff69ba30d986f02 desc_field=0x0000000104c85740 cksum=0x000000015e920d18\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x178f9e706e948b0d desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=1 cookie=0xcaf81cf096b0e4a2 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0x3bec8aa9da5461a1 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4148d50000000000000200000040d90000000000000000000000e0a1570000000001000000000000000e12233d3af3fc6edec0addedec0adde",
+      "rel_frame": 495,
+      "frame_id": 495,
+      "kind": "HEAP_BURST",
+      "label_zh": "并发堆突发 + mmap 迁移 (P2 双重间接)"
+    },
+    {
+      "event": "SLAB_MIGRATE (target switched to profile=3, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc4ee reason=SIGSEGV_UNMAPPED",
+      "pid": 54600,
+      "anchor_va": "0x104c85cc0",
+      "pie_main_va": "0x10457c598",
+      "resolved_slab_va": "0x937028320",
+      "snap_meta": {
+        "pid": "54600",
+        "gen": "3",
+        "prof": "3",
+        "region": "heap",
+        "slab": "0x937028320"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 7,
+        "profile_id": 3,
+        "generation": 3,
+        "summary": "Slot 7 is active; its desc_field XOR cookie yields SlabDescP3, and adding data_rel_offset to arena_base_ptr yields pixels_base.",
+        "summary_zh": "槽位七处于活动状态，先用异或还原描述符，再将相对偏移加到基址定位画布。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 312",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 0 8",
+          "LOAD_REG 1 16",
+          "DEREF_ADD 8 1"
+        ],
+        "geom": {
+          "row_stride": 56,
+          "row_prefix": 4,
+          "xor_byte": 255
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 8915.6,
+          "usage": {
+            "prompt_tokens": 2840,
+            "completion_tokens": 1140,
+            "total_tokens": 3980,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 937
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 7,\n  \"profile_id\": 3,\n  \"generation\": 3,\n  \"summary\": \"Slot 7 is active; its desc_field XOR cookie yields SlabDescP3, and adding data_rel_offset to arena_base_ptr yields pixels_base.\",\n  \"summary_zh\": \"槽位七处于活动状态，先用异或还原描述符，再将相对偏移加到基址定位画布。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 312\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 0 8\",\n    \"LOAD_REG 1 16\",\n    \"DEREF_ADD 8 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 56,\n    \"row_prefix\": 4,\n    \"xor_byte\": 255\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104c85cc0",
+            "ADD_CUR 312 -> OK CUR=0x104c85df8",
+            "LOAD_REG 0 16 -> OK R0=0x22b18f61ac28e828",
+            "DEREF_XOR 24 0 -> OK CUR=0x936c00920",
+            "LOAD_REG 0 8 -> OK R0=0x937028000",
+            "LOAD_REG 1 16 -> OK R1=0x320",
+            "DEREF_ADD 8 1 -> OK CUR=0x937028320",
+            "SET_GEOM 56 4 ff -> OK GEOM stride=56 prefix=4 xor=0xff"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x937028320 geom_match=1 churn=161715",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 8915.6,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d548\n  + 16: 0x0001930000000003\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=2 cookie=0x73c157143aa0053e desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=1 cookie=0x2e13b3ab5195e9e3 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=2 cookie=0x5ed042f022d11283 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=1 cookie=0x80e57066216bd36a desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=2 cookie=0x1190e9533827150b desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=1 cookie=0xcc013999873d3b28 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=2 cookie=0x7429206a0f3b70d1 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0xac710e01 profile_id=3 gen=3 cookie=0x22b18f61ac28e828 desc_field=0x22b18f689ae8e108 cksum=0x22b18f68c0b2bb51",
+      "raw_hex_head": "31565f5248434e4148d50000000000000300000000930100000000000000000000e0a1570000000002000000000000003e05a03a1457c173dec0addedec0adde",
+      "rel_frame": 810,
+      "frame_id": 810,
+      "kind": "SLAB_MIGRATE",
+      "label_zh": "堆区迁移 + 极性反转 (P3 相对偏移)"
+    },
+    {
+      "event": "LAYOUT_SHIFT (target switched to profile=0, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdbfa91625e57ab1e reason=SIGSEGV_UNMAPPED",
+      "pid": 54600,
+      "anchor_va": "0x104c85cc0",
+      "pie_main_va": "0x10457c598",
+      "resolved_slab_va": "0x1045a42d0",
+      "snap_meta": {
+        "pid": "54600",
+        "gen": "4",
+        "prof": "0",
+        "region": "mmap",
+        "slab": "0x1045a42d0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 1,
+        "profile_id": 0,
+        "generation": 4,
+        "summary": "Slot 1 is active with profile 0; two consecutive dereferences follow desc_field and then pixels_ptr to reach pixels_base.",
+        "summary_zh": "本轮定位槽1为活动项，按配置0连续解引用描述符与像素指针，光标最终到达画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 72",
+          "DEREF_CUR 24",
+          "DEREF_CUR 24"
+        ],
+        "geom": {
+          "row_stride": 40,
+          "row_prefix": 0,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 5581.4,
+          "usage": {
+            "prompt_tokens": 2832,
+            "completion_tokens": 597,
+            "total_tokens": 3429,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 426
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 1,\n  \"profile_id\": 0,\n  \"generation\": 4,\n  \"summary\": \"Slot 1 is active with profile 0; two consecutive dereferences follow desc_field and then pixels_ptr to reach pixels_base.\",\n  \"summary_zh\": \"本轮定位槽1为活动项，按配置0连续解引用描述符与像素指针，光标最终到达画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 72\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 24\"\n  ],\n  \"geom\": {\n    \"row_stride\": 40,\n    \"row_prefix\": 0,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104c85cc0",
+            "ADD_CUR 72 -> OK CUR=0x104c85d08",
+            "DEREF_CUR 24 -> OK CUR=0x936c00920",
+            "DEREF_CUR 24 -> OK CUR=0x1045a42d0",
+            "SET_GEOM 40 0 00 -> OK GEOM stride=40 prefix=0 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x1045a42d0 geom_match=1 churn=199196",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 5581.4,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d548\n  + 16: 0x00027ae700000004\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=3 cookie=0xe2dc85dc74c40645 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0xac710e01 profile_id=0 gen=4 cookie=0x71f931456f3c1d9d desc_field=0x0000000936c00920 cksum=0x000000096c9a537e\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=3 cookie=0x4c955046261cb670 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=2 cookie=0xfe7aff2a7ec2eab9 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=3 cookie=0x09f3413ea0dbe27f desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=2 cookie=0x7042929e125395f1 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=3 cookie=0xfa04e50dc4ddf2c2 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=2 cookie=0x055751bc80fa6cc8 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4148d500000000000004000000e77a0200000000000000000000e0a1570000000003000000000000004506c474dc85dce2dec0addedec0adde",
+      "rel_frame": 1125,
+      "frame_id": 1125,
+      "kind": "LAYOUT_SHIFT",
+      "label_zh": "结构切换 + mmap 重分配 (P0 直接链)"
+    },
+    {
+      "event": "ASLR_RESTART (target switched to profile=1, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc1f6 reason=SIGSEGV_UNMAPPED",
+      "pid": 54657,
+      "anchor_va": "0x100a1dcc0",
+      "pie_main_va": "0x100114598",
+      "resolved_slab_va": "0xb25004590",
+      "snap_meta": {
+        "pid": "54657",
+        "gen": "1",
+        "prof": "1",
+        "region": "heap",
+        "slab": "0xb25004590"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 5,
+        "profile_id": 1,
+        "generation": 1,
+        "summary": "Slot 5 is active (profile 1, generation 1); its cookie XOR-decodes desc_field to SlabDescP1, and inner_cookie XOR-decodes encoded_pixels to pixels_base.",
+        "summary_zh": "定位5号活动槽，用槽位cookie解码描述符，再以内部cookie异或还原像素基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 232",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 1 8",
+          "DEREF_XOR 32 1"
+        ],
+        "geom": {
+          "row_stride": 48,
+          "row_prefix": 4,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 5262.5,
+          "usage": {
+            "prompt_tokens": 2848,
+            "completion_tokens": 549,
+            "total_tokens": 3397,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 345
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 5,\n  \"profile_id\": 1,\n  \"generation\": 1,\n  \"summary\": \"Slot 5 is active (profile 1, generation 1); its cookie XOR-decodes desc_field to SlabDescP1, and inner_cookie XOR-decodes encoded_pixels to pixels_base.\",\n  \"summary_zh\": \"定位5号活动槽，用槽位cookie解码描述符，再以内部cookie异或还原像素基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 232\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 1 8\",\n    \"DEREF_XOR 32 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 48,\n    \"row_prefix\": 4,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x100a1dcc0",
+            "ADD_CUR 232 -> OK CUR=0x100a1dda8",
+            "LOAD_REG 0 16 -> OK R0=0x9c9ae1a09e4b45c3",
+            "DEREF_XOR 24 0 -> OK CUR=0x100a1d720",
+            "LOAD_REG 1 8 -> OK R1=0xc2894ebf9b54377f",
+            "DEREF_XOR 32 1 -> OK CUR=0xb25004590",
+            "SET_GEOM 48 4 00 -> OK GEOM stride=48 prefix=4 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0xb25004590 geom_match=1 churn=34552",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 5262.5,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d581\n  + 16: 0x0000000000000001\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=0 cookie=0x7fe6fef75c62f446 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x1a53d1ee261c92c2 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=0 cookie=0x716caaa3ee1baaf7 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0x75ad53705077afa1 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=0 cookie=0x9a2ae07a33362558 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0xac710e01 profile_id=1 gen=1 cookie=0x9c9ae1a09e4b45c3 desc_field=0x9c9ae1a19eea92e3 cksum=0x9c9ae1a1c4b0c8b8\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=0 cookie=0x9c122a53ecbe87a6 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0x767ef1ea14c9a695 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4181d50000000000000100000000000000000000000000000000e0a15700000000000000000000000046f4625cf7fee67fdec0addedec0adde",
+      "rel_frame": 1440,
+      "frame_id": 1440,
+      "kind": "ASLR_RESTART",
+      "label_zh": "进程重启 · ASLR 刷新 (P1 XOR)"
+    },
+    {
+      "event": "HEAP_BURST (target switched to profile=2, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0x4a9c5c48c5b3c09b reason=SIGSEGV_UNMAPPED",
+      "pid": 54657,
+      "anchor_va": "0x100a1dcc0",
+      "pie_main_va": "0x100114598",
+      "resolved_slab_va": "0x10013c4b0",
+      "snap_meta": {
+        "pid": "54657",
+        "gen": "2",
+        "prof": "2",
+        "region": "mmap",
+        "slab": "0x10013c4b0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 2,
+        "profile_id": 2,
+        "generation": 2,
+        "summary": "Slot 2 traverses the P2 hub and descriptor, then XORs encoded_pixels with mask_cookie to obtain pixels_base.",
+        "summary_zh": "定位状态为激活的槽位2，经双层间接寻址并用掩码异或解码指针，得到画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 112",
+          "DEREF_CUR 24",
+          "DEREF_CUR 16",
+          "LOAD_REG 0 8",
+          "DEREF_XOR 16 0"
+        ],
+        "geom": {
+          "row_stride": 64,
+          "row_prefix": 8,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 6677.7,
+          "usage": {
+            "prompt_tokens": 2844,
+            "completion_tokens": 708,
+            "total_tokens": 3552,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 519
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 2,\n  \"profile_id\": 2,\n  \"generation\": 2,\n  \"summary\": \"Slot 2 traverses the P2 hub and descriptor, then XORs encoded_pixels with mask_cookie to obtain pixels_base.\",\n  \"summary_zh\": \"定位状态为激活的槽位2，经双层间接寻址并用掩码异或解码指针，得到画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 112\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 16\",\n    \"LOAD_REG 0 8\",\n    \"DEREF_XOR 16 0\"\n  ],\n  \"geom\": {\n    \"row_stride\": 64,\n    \"row_prefix\": 8,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x100a1dcc0",
+            "ADD_CUR 112 -> OK CUR=0x100a1dd30",
+            "DEREF_CUR 24 -> OK CUR=0x100a1d740",
+            "DEREF_CUR 16 -> OK CUR=0x100a1d720",
+            "LOAD_REG 0 8 -> OK R0=0x755d602b23ddaa80",
+            "DEREF_XOR 16 0 -> OK CUR=0x10013c4b0",
+            "SET_GEOM 64 8 00 -> OK GEOM stride=64 prefix=8 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x10013c4b0 geom_match=1 churn=79200",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 6677.7,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d581\n  + 16: 0x00008a1c00000002\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=1 cookie=0xbad12fa635b56127 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x2ae6c4479373a340 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0xac710e01 profile_id=2 gen=2 cookie=0x0ea00bbd0c2415c9 desc_field=0x0000000100a1d740 cksum=0x000000015afb8d18\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0x9f21f11d46af373e desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=1 cookie=0x5f95efe6612f9d19 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x94319c961b1e054d desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=1 cookie=0xadf8d474af87abde desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0xba2bb1c9baa6d54e desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4181d5000000000000020000001c8a0000000000000000000000e0a1570000000001000000000000002761b535a62fd1badec0addedec0adde",
+      "rel_frame": 1755,
+      "frame_id": 1755,
+      "kind": "HEAP_BURST",
+      "label_zh": "并发堆突发 + mmap 迁移 (P2 双重间接)"
+    },
+    {
+      "event": "SLAB_MIGRATE (target switched to profile=3, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc2ee reason=SIGSEGV_UNMAPPED",
+      "pid": 54657,
+      "anchor_va": "0x100a1dcc0",
+      "pie_main_va": "0x100114598",
+      "resolved_slab_va": "0xb25168de0",
+      "snap_meta": {
+        "pid": "54657",
+        "gen": "3",
+        "prof": "3",
+        "region": "heap",
+        "slab": "0xb25168de0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 6,
+        "profile_id": 3,
+        "generation": 3,
+        "summary": "Slot 6 encodes SlabDescP3 with its cookie; decoding that pointer and adding data_rel_offset to arena_base_ptr yields pixels_base.",
+        "summary_zh": "定位槽6的活跃描述符，异或解码后按基址加偏移取得像素地址",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 272",
+          "LOAD_REG 0 16",
+          "LOAD_REG 1 24",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 2 8",
+          "LOAD_REG 3 16",
+          "DEREF_ADD 16 2"
+        ],
+        "geom": {
+          "row_stride": 56,
+          "row_prefix": 4,
+          "xor_byte": 255
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7629.9,
+          "usage": {
+            "prompt_tokens": 2840,
+            "completion_tokens": 903,
+            "total_tokens": 3743,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 695
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 6,\n  \"profile_id\": 3,\n  \"generation\": 3,\n  \"summary\": \"Slot 6 encodes SlabDescP3 with its cookie; decoding that pointer and adding data_rel_offset to arena_base_ptr yields pixels_base.\",\n  \"summary_zh\": \"定位槽6的活跃描述符，异或解码后按基址加偏移取得像素地址\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 272\",\n    \"LOAD_REG 0 16\",\n    \"LOAD_REG 1 24\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 2 8\",\n    \"LOAD_REG 3 16\",\n    \"DEREF_ADD 16 2\"\n  ],\n  \"geom\": {\n    \"row_stride\": 56,\n    \"row_prefix\": 4,\n    \"xor_byte\": 255\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x100a1dcc0",
+            "ADD_CUR 272 -> OK CUR=0x100a1ddd0",
+            "LOAD_REG 0 16 -> OK R0=0xd4d804f6e9316a0e",
+            "LOAD_REG 1 24 -> OK R1=0xd4d804f7e990bd2e",
+            "DEREF_XOR 24 0 -> OK CUR=0x100a1d720",
+            "LOAD_REG 2 8 -> OK R2=0xb25168000",
+            "LOAD_REG 3 16 -> OK R3=0xde0",
+            "DEREF_ADD 16 2 -> OK CUR=0xb25168de0",
+            "SET_GEOM 56 4 ff -> OK GEOM stride=56 prefix=4 xor=0xff"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0xb25168de0 geom_match=1 churn=130102",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7629.9,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d581\n  + 16: 0x0001387c00000003\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=2 cookie=0x5652a9c32ef21176 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=1 cookie=0x6609e359205b3e07 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=2 cookie=0x23000c50d8cf633d desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=1 cookie=0xfb7dc58b364071bd desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=2 cookie=0x95b0a07dcbd7ca72 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=1 cookie=0xc728125a2a123e31 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0xac710e01 profile_id=3 gen=3 cookie=0xd4d804f6e9316a0e desc_field=0xd4d804f7e990bd2e cksum=0xd4d804f7b3cae777\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=1 cookie=0x48cef0e44528e08f desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4181d5000000000000030000007c380100000000000000000000e0a1570000000002000000000000007611f22ec3a95256dec0addedec0adde",
+      "rel_frame": 2070,
+      "frame_id": 2070,
+      "kind": "SLAB_MIGRATE",
+      "label_zh": "堆区迁移 + 极性反转 (P3 相对偏移)"
+    },
+    {
+      "event": "LAYOUT_SHIFT (target switched to profile=0, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xa3b9164e5a3fdfee reason=SIGSEGV_UNMAPPED",
+      "pid": 54657,
+      "anchor_va": "0x100a1dcc0",
+      "pie_main_va": "0x100114598",
+      "resolved_slab_va": "0x10013c520",
+      "snap_meta": {
+        "pid": "54657",
+        "gen": "4",
+        "prof": "0",
+        "region": "mmap",
+        "slab": "0x10013c520"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 5,
+        "profile_id": 0,
+        "generation": 4,
+        "summary": "Slot 5's direct descriptor pointer leads to SlabDescP0, whose +24 field yields the pixel base.",
+        "summary_zh": "定位槽位5并读取代次4，通过描述符两级指针恢复画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 232",
+          "DEREF_CUR 24",
+          "DEREF_CUR 24"
+        ],
+        "geom": {
+          "row_stride": 40,
+          "row_prefix": 0,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 6970.1,
+          "usage": {
+            "prompt_tokens": 2840,
+            "completion_tokens": 744,
+            "total_tokens": 3584,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 624
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\"active_slot\":5,\"profile_id\":0,\"generation\":4,\"summary\":\"Slot 5's direct descriptor pointer leads to SlabDescP0, whose +24 field yields the pixel base.\",\"summary_zh\":\"定位槽位5并读取代次4，通过描述符两级指针恢复画布基址。\",\"steps\":[\"RESET_CURSOR\",\"ADD_CUR 232\",\"DEREF_CUR 24\",\"DEREF_CUR 24\"],\"geom\":{\"row_stride\":40,\"row_prefix\":0,\"xor_byte\":0}}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x100a1dcc0",
+            "ADD_CUR 232 -> OK CUR=0x100a1dda8",
+            "DEREF_CUR 24 -> OK CUR=0x100a1d720",
+            "DEREF_CUR 24 -> OK CUR=0x10013c520",
+            "SET_GEOM 40 0 00 -> OK GEOM stride=40 prefix=0 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x10013c520 geom_match=1 churn=176686",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 6970.1,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d581\n  + 16: 0x0001ff5e00000004\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=3 cookie=0x712e5a5e425cdbe9 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=2 cookie=0x5c5623f7968389cf desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=3 cookie=0x4b03eedaaa1ce0ef desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=2 cookie=0xfffe52889a69bb60 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=3 cookie=0xf5d7158f07a97d2e desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0xac710e01 profile_id=0 gen=4 cookie=0x7f393277a8f095bc desc_field=0x0000000100a1d720 cksum=0x000000015afb8d7e\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=3 cookie=0x7d14d69084921938 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=2 cookie=0x50749f1b09a14139 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4181d5000000000000040000005eff0100000000000000000000e0a157000000000300000000000000e9db5c425e5a2e71dec0addedec0adde",
+      "rel_frame": 2385,
+      "frame_id": 2385,
+      "kind": "LAYOUT_SHIFT",
+      "label_zh": "结构切换 + mmap 重分配 (P0 直接链)"
+    },
+    {
+      "event": "ASLR_RESTART (target switched to profile=1, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc5f6 reason=SIGSEGV_UNMAPPED",
+      "pid": 54721,
+      "anchor_va": "0x102f95cc0",
+      "pie_main_va": "0x102948598",
+      "resolved_slab_va": "0xa06c04770",
+      "snap_meta": {
+        "pid": "54721",
+        "gen": "1",
+        "prof": "1",
+        "region": "heap",
+        "slab": "0xa06c04770"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 7,
+        "profile_id": 1,
+        "generation": 1,
+        "summary": "Slot 7 (generation 1) is active; its cookie decodes the P1 descriptor, and the descriptor's inner cookie decodes encoded_pixels to pixels_base.",
+        "summary_zh": "定位第7号活动槽，用槽内cookie异或解出P1描述符，再以内部cookie解出画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 312",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 1 8",
+          "DEREF_XOR 32 1"
+        ],
+        "geom": {
+          "row_stride": 48,
+          "row_prefix": 4,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 6574.6,
+          "usage": {
+            "prompt_tokens": 2840,
+            "completion_tokens": 778,
+            "total_tokens": 3618,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 575
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 7,\n  \"profile_id\": 1,\n  \"generation\": 1,\n  \"summary\": \"Slot 7 (generation 1) is active; its cookie decodes the P1 descriptor, and the descriptor's inner cookie decodes encoded_pixels to pixels_base.\",\n  \"summary_zh\": \"定位第7号活动槽，用槽内cookie异或解出P1描述符，再以内部cookie解出画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 312\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 1 8\",\n    \"DEREF_XOR 32 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 48,\n    \"row_prefix\": 4,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x102f95cc0",
+            "ADD_CUR 312 -> OK CUR=0x102f95df8",
+            "LOAD_REG 0 16 -> OK R0=0xfe930b2aaa0c4de1",
+            "DEREF_XOR 24 0 -> OK CUR=0x102f95720",
+            "LOAD_REG 1 8 -> OK R1=0x732bc2955f506214",
+            "DEREF_XOR 32 1 -> OK CUR=0xa06c04770",
+            "SET_GEOM 48 4 00 -> OK GEOM stride=48 prefix=4 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0xa06c04770 geom_match=1 churn=43164",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 6574.6,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5c1\n  + 16: 0x0000000000000001\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=0 cookie=0xaf14e2c7f4530528 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0xda89185e0b449ed0 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=0 cookie=0x0d2ab5b35321bf7d desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0xc891db28be68ab43 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=0 cookie=0x5464507b2d3d4663 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x401d07a82bc75d04 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=0 cookie=0xbd2af3705c6f0563 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0xac710e01 profile_id=1 gen=1 cookie=0xfe930b2aaa0c4de1 desc_field=0xfe930b2ba8f51ac1 cksum=0xfe930b2bf2af409a",
+      "raw_hex_head": "31565f5248434e41c1d50000000000000100000000000000000000000000000000e0a157000000000000000000000000280553f4c7e214afdec0addedec0adde",
+      "rel_frame": 2700,
+      "frame_id": 2700,
+      "kind": "ASLR_RESTART",
+      "label_zh": "进程重启 · ASLR 刷新 (P1 XOR)"
+    },
+    {
+      "event": "HEAP_BURST (target switched to profile=2, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0x65f87916d06afd04 reason=SIGSEGV_UNMAPPED",
+      "pid": 54721,
+      "anchor_va": "0x102f95cc0",
+      "pie_main_va": "0x102948598",
+      "resolved_slab_va": "0x102970f30",
+      "snap_meta": {
+        "pid": "54721",
+        "gen": "2",
+        "prof": "2",
+        "region": "mmap",
+        "slab": "0x102970f30"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 0,
+        "profile_id": 2,
+        "generation": 2,
+        "summary": "Slot 0 leads directly to ArenaHubP2, whose desc_ptr selects SlabDescP2; XORing encoded_pixels with mask_cookie yields pixels_base.",
+        "summary_zh": "定位活动槽0，经枢纽与描述符取出编码指针，再异或掩码得到画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 32",
+          "DEREF_CUR 24",
+          "DEREF_CUR 16",
+          "LOAD_REG 0 8",
+          "DEREF_XOR 16 0"
+        ],
+        "geom": {
+          "row_stride": 64,
+          "row_prefix": 8,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 5324.8,
+          "usage": {
+            "prompt_tokens": 2840,
+            "completion_tokens": 562,
+            "total_tokens": 3402,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 369
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 0,\n  \"profile_id\": 2,\n  \"generation\": 2,\n  \"summary\": \"Slot 0 leads directly to ArenaHubP2, whose desc_ptr selects SlabDescP2; XORing encoded_pixels with mask_cookie yields pixels_base.\",\n  \"summary_zh\": \"定位活动槽0，经枢纽与描述符取出编码指针，再异或掩码得到画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 32\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 16\",\n    \"LOAD_REG 0 8\",\n    \"DEREF_XOR 16 0\"\n  ],\n  \"geom\": {\n    \"row_stride\": 64,\n    \"row_prefix\": 8,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x102f95cc0",
+            "ADD_CUR 32 -> OK CUR=0x102f95ce0",
+            "DEREF_CUR 24 -> OK CUR=0xa06c00940",
+            "DEREF_CUR 16 -> OK CUR=0xa06c00920",
+            "LOAD_REG 0 8 -> OK R0=0xaf340582837a0258",
+            "DEREF_XOR 16 0 -> OK CUR=0x102970f30",
+            "SET_GEOM 64 8 00 -> OK GEOM stride=64 prefix=8 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x102970f30 geom_match=1 churn=78962",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 5324.8,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5c1\n  + 16: 0x0000abde00000002\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0xac710e01 profile_id=2 gen=2 cookie=0xa0cd573fa12d0cd6 desc_field=0x0000000a06c00940 cksum=0x0000000a5c9a5318\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x5224fdf66209d263 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=1 cookie=0xc824ec769ab7f1fd desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0xab116163fe9ef83f desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=1 cookie=0x7c071b59a62d597b desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x036736798eefb8ae desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=1 cookie=0x7f1c94fb0c8b7b3b desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0xbb55b9c80ec73b22 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e41c1d500000000000002000000deab00000000000000000000010e71ac020000000200000000000000d60c2da13f57cda04009c0060a000000",
+      "rel_frame": 3015,
+      "frame_id": 3015,
+      "kind": "HEAP_BURST",
+      "label_zh": "并发堆突发 + mmap 迁移 (P2 双重间接)"
+    },
+    {
+      "event": "SLAB_MIGRATE (target switched to profile=3, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc0ee reason=SIGSEGV_UNMAPPED",
+      "pid": 54721,
+      "anchor_va": "0x102f95cc0",
+      "pie_main_va": "0x102948598",
+      "resolved_slab_va": "0xa0713c1d0",
+      "snap_meta": {
+        "pid": "54721",
+        "gen": "3",
+        "prof": "3",
+        "region": "heap",
+        "slab": "0xa0713c1d0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 4,
+        "profile_id": 3,
+        "generation": 3,
+        "summary": "Slot 4 is active; XORing desc_field with the cookie reveals SlabDescP3, and adding data_rel_offset to arena_base_ptr yields pixels_base.",
+        "summary_zh": "槽4为当前活跃槽，异或解码描述符后，将基址与数据偏移相加得到像素地址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 192",
+          "LOAD_REG 0 16",
+          "LOAD_REG 1 24",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 2 8",
+          "LOAD_REG 3 16",
+          "DEREF_ADD 8 3"
+        ],
+        "geom": {
+          "row_stride": 56,
+          "row_prefix": 4,
+          "xor_byte": 255
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 6953.7,
+          "usage": {
+            "prompt_tokens": 2841,
+            "completion_tokens": 658,
+            "total_tokens": 3499,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 442
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 4,\n  \"profile_id\": 3,\n  \"generation\": 3,\n  \"summary\": \"Slot 4 is active; XORing desc_field with the cookie reveals SlabDescP3, and adding data_rel_offset to arena_base_ptr yields pixels_base.\",\n  \"summary_zh\": \"槽4为当前活跃槽，异或解码描述符后，将基址与数据偏移相加得到像素地址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 192\",\n    \"LOAD_REG 0 16\",\n    \"LOAD_REG 1 24\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 2 8\",\n    \"LOAD_REG 3 16\",\n    \"DEREF_ADD 8 3\"\n  ],\n  \"geom\": {\n    \"row_stride\": 56,\n    \"row_prefix\": 4,\n    \"xor_byte\": 255\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x102f95cc0",
+            "ADD_CUR 192 -> OK CUR=0x102f95d80",
+            "LOAD_REG 0 16 -> OK R0=0xf11faa7db78f4426",
+            "LOAD_REG 1 24 -> OK R1=0xf11faa7cb5761306",
+            "DEREF_XOR 24 0 -> OK CUR=0x102f95720",
+            "LOAD_REG 2 8 -> OK R2=0xa0713c000",
+            "LOAD_REG 3 16 -> OK R3=0x1d0",
+            "DEREF_ADD 8 3 -> OK CUR=0xa0713c1d0",
+            "SET_GEOM 56 4 ff -> OK GEOM stride=56 prefix=4 xor=0xff"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0xa0713c1d0 geom_match=1 churn=125427",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 6953.7,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5c1\n  + 16: 0x0001379000000003\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=2 cookie=0x2afbbe2a8228294a desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=1 cookie=0x800516fc43d95521 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=2 cookie=0x4c34a03ab73c4f67 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=1 cookie=0x0b21d8a0e7068e8c desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0xac710e01 profile_id=3 gen=3 cookie=0xf11faa7db78f4426 desc_field=0xf11faa7cb5761306 cksum=0xf11faa7cef2c495f\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=1 cookie=0xe4a5f7883ec2978a desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=2 cookie=0x59dc5a037322dd01 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=1 cookie=0x8f81f1c8f5eb4819 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e41c1d50000000000000300000090370100000000000000000000e0a1570000000002000000000000004a2928822abefb2adec0addedec0adde",
+      "rel_frame": 3330,
+      "frame_id": 3330,
+      "kind": "SLAB_MIGRATE",
+      "label_zh": "堆区迁移 + 极性反转 (P3 相对偏移)"
+    },
+    {
+      "event": "LAYOUT_SHIFT (target switched to profile=0, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xd8aaae96670fd8c3 reason=SIGSEGV_UNMAPPED",
+      "pid": 54721,
+      "anchor_va": "0x102f95cc0",
+      "pie_main_va": "0x102948598",
+      "resolved_slab_va": "0x102970620",
+      "snap_meta": {
+        "pid": "54721",
+        "gen": "4",
+        "prof": "0",
+        "region": "mmap",
+        "slab": "0x102970620"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 1,
+        "profile_id": 0,
+        "generation": 4,
+        "summary": "Active slot 1 (profile 0, generation 4) uses a direct descriptor pointer, so dereferencing slot+24 and then descriptor+24 reaches pixels_base.",
+        "summary_zh": "定位槽位1并读取代次4；直接描述符经两次解引用即可得到画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 72",
+          "DEREF_CUR 24",
+          "DEREF_CUR 24"
+        ],
+        "geom": {
+          "row_stride": 40,
+          "row_prefix": 0,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7558.2,
+          "usage": {
+            "prompt_tokens": 2841,
+            "completion_tokens": 632,
+            "total_tokens": 3473,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 457
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 1,\n  \"profile_id\": 0,\n  \"generation\": 4,\n  \"summary\": \"Active slot 1 (profile 0, generation 4) uses a direct descriptor pointer, so dereferencing slot+24 and then descriptor+24 reaches pixels_base.\",\n  \"summary_zh\": \"定位槽位1并读取代次4；直接描述符经两次解引用即可得到画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 72\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 24\"\n  ],\n  \"geom\": {\n    \"row_stride\": 40,\n    \"row_prefix\": 0,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x102f95cc0",
+            "ADD_CUR 72 -> OK CUR=0x102f95d08",
+            "DEREF_CUR 24 -> OK CUR=0x102f95720",
+            "DEREF_CUR 24 -> OK CUR=0x102970620",
+            "SET_GEOM 40 0 00 -> OK GEOM stride=40 prefix=0 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x102970620 geom_match=1 churn=175847",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7558.2,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5c1\n  + 16: 0x0001ed1700000004\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=3 cookie=0xa192a2ec2e06e95e desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0xac710e01 profile_id=0 gen=4 cookie=0x2b16c61739765e66 desc_field=0x0000000102f95720 cksum=0x0000000158a30d7e\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=3 cookie=0x48afdab07103dc99 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=2 cookie=0x5f2aa4ef7f5b9cd6 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=3 cookie=0x06076e48b9a21c65 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=2 cookie=0x4fa9e9869386827a desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=3 cookie=0xf5438cd746c459a2 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=2 cookie=0x638331a1cc6499e3 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e41c1d50000000000000400000017ed0100000000000000000000e0a1570000000003000000000000005ee9062eeca292a1dec0addedec0adde",
+      "rel_frame": 3645,
+      "frame_id": 3645,
+      "kind": "LAYOUT_SHIFT",
+      "label_zh": "结构切换 + mmap 重分配 (P0 直接链)"
+    },
+    {
+      "event": "ASLR_RESTART (target switched to profile=1, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc1f6 reason=SIGSEGV_UNMAPPED",
+      "pid": 54770,
+      "anchor_va": "0x101669cc0",
+      "pie_main_va": "0x100f14598",
+      "resolved_slab_va": "0x7190041c0",
+      "snap_meta": {
+        "pid": "54770",
+        "gen": "1",
+        "prof": "1",
+        "region": "heap",
+        "slab": "0x7190041c0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 6,
+        "profile_id": 1,
+        "generation": 1,
+        "summary": "Slot 6 is active; its cookie decodes SlabDescP1, whose inner cookie decodes encoded_pixels to pixels_base.",
+        "summary_zh": "定位活动槽位六，异或解码描述符及像素指针，最终定位像素基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 272",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 1 8",
+          "DEREF_XOR 32 1"
+        ],
+        "geom": {
+          "row_stride": 48,
+          "row_prefix": 4,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7366.6,
+          "usage": {
+            "prompt_tokens": 2845,
+            "completion_tokens": 800,
+            "total_tokens": 3645,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 612
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 6,\n  \"profile_id\": 1,\n  \"generation\": 1,\n  \"summary\": \"Slot 6 is active; its cookie decodes SlabDescP1, whose inner cookie decodes encoded_pixels to pixels_base.\",\n  \"summary_zh\": \"定位活动槽位六，异或解码描述符及像素指针，最终定位像素基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 272\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 1 8\",\n    \"DEREF_XOR 32 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 48,\n    \"row_prefix\": 4,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x101669cc0",
+            "ADD_CUR 272 -> OK CUR=0x101669dd0",
+            "LOAD_REG 0 16 -> OK R0=0x4c42988b73c77a2a",
+            "DEREF_XOR 24 0 -> OK CUR=0x101669720",
+            "LOAD_REG 1 8 -> OK R1=0xd7412c6667685add",
+            "DEREF_XOR 32 1 -> OK CUR=0x7190041c0",
+            "SET_GEOM 48 4 00 -> OK GEOM stride=48 prefix=4 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x7190041c0 geom_match=1 churn=48389",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7366.6,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5f2\n  + 16: 0x0000000000000001\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=0 cookie=0xe6556cfa08691e2b desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x9752bb24986a8557 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=0 cookie=0x1aa8d509612ec3c0 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0xcfa9a6f82c1db27b desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=0 cookie=0x3403a9ca5b39461c desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x2cfb116ed074d45c desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0xac710e01 profile_id=1 gen=1 cookie=0x4c42988b73c77a2a desc_field=0x4c42988a72a1ed0a cksum=0x4c42988a28fbb751\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0x25162e324d3dfcaf desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e41f2d50000000000000100000000000000000000000000000000e0a1570000000000000000000000002b1e6908fa6c55e6dec0addedec0adde",
+      "rel_frame": 3960,
+      "frame_id": 3960,
+      "kind": "ASLR_RESTART",
+      "label_zh": "进程重启 · ASLR 刷新 (P1 XOR)"
+    },
+    {
+      "event": "HEAP_BURST (target switched to profile=2, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0x8e467a18566c17f9 reason=SIGSEGV_UNMAPPED",
+      "pid": 54770,
+      "anchor_va": "0x101669cc0",
+      "pie_main_va": "0x100f14598",
+      "resolved_slab_va": "0x100f3c3f0",
+      "snap_meta": {
+        "pid": "54770",
+        "gen": "2",
+        "prof": "2",
+        "region": "mmap",
+        "slab": "0x100f3c3f0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 3,
+        "profile_id": 2,
+        "generation": 2,
+        "summary": "Slot 3 at anchor+152 leads through ArenaHubP2.desc_ptr to SlabDescP2, where XORing encoded_pixels with mask_cookie yields pixels_base.",
+        "summary_zh": "加152定位槽3，两次跳转取得描述符，再用掩码异或还原画布地址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 152",
+          "DEREF_CUR 24",
+          "DEREF_CUR 16",
+          "LOAD_REG 0 8",
+          "DEREF_XOR 16 0"
+        ],
+        "geom": {
+          "row_stride": 64,
+          "row_prefix": 8,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 9274.7,
+          "usage": {
+            "prompt_tokens": 2843,
+            "completion_tokens": 1023,
+            "total_tokens": 3866,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 831
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 3,\n  \"profile_id\": 2,\n  \"generation\": 2,\n  \"summary\": \"Slot 3 at anchor+152 leads through ArenaHubP2.desc_ptr to SlabDescP2, where XORing encoded_pixels with mask_cookie yields pixels_base.\",\n  \"summary_zh\": \"加152定位槽3，两次跳转取得描述符，再用掩码异或还原画布地址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 152\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 16\",\n    \"LOAD_REG 0 8\",\n    \"DEREF_XOR 16 0\"\n  ],\n  \"geom\": {\n    \"row_stride\": 64,\n    \"row_prefix\": 8,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x101669cc0",
+            "ADD_CUR 152 -> OK CUR=0x101669d58",
+            "DEREF_CUR 24 -> OK CUR=0x101669740",
+            "DEREF_CUR 16 -> OK CUR=0x101669720",
+            "LOAD_REG 0 8 -> OK R0=0x2f68c3df1a12e34e",
+            "DEREF_XOR 16 0 -> OK CUR=0x100f3c3f0",
+            "SET_GEOM 64 8 00 -> OK GEOM stride=64 prefix=8 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x100f3c3f0 geom_match=1 churn=110318",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 9274.7,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5f2\n  + 16: 0x0000c03500000002\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=1 cookie=0x4e4b316083c2df1d desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x6c1a7db09e50dde3 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=1 cookie=0x5d98ea7f93dc671b desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0xac710e01 profile_id=2 gen=2 cookie=0x2fd7f8304f802e57 desc_field=0x0000000101669740 cksum=0x000000015b3ccd18\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=1 cookie=0x5a8fcec79a83d229 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0xe4e5fdc01b959f92 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=1 cookie=0x50ebbac688c1d12f desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0xae9a64ecfbc1366c desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e41f2d50000000000000200000035c00000000000000000000000e0a1570000000001000000000000001ddfc28360314b4edec0addedec0adde",
+      "rel_frame": 4275,
+      "frame_id": 4275,
+      "kind": "HEAP_BURST",
+      "label_zh": "并发堆突发 + mmap 迁移 (P2 双重间接)"
+    },
+    {
+      "event": "SLAB_MIGRATE (target switched to profile=3, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc3ee reason=SIGSEGV_UNMAPPED",
+      "pid": 54770,
+      "anchor_va": "0x101669cc0",
+      "pie_main_va": "0x100f14598",
+      "resolved_slab_va": "0x719121af0",
+      "snap_meta": {
+        "pid": "54770",
+        "gen": "3",
+        "prof": "3",
+        "region": "heap",
+        "slab": "0x719121af0"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 2,
+        "profile_id": 3,
+        "generation": 3,
+        "summary": "The active slot is slot 2 (profile 3); XORing desc_field with cookie locates SlabDescP3, and adding data_rel_offset to arena_base_ptr yields pixels_base.",
+        "summary_zh": "槽位2为活动槽，异或解码描述符，再将基址与相对偏移相加，得到画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 112",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 1 16",
+          "DEREF_ADD 8 1"
+        ],
+        "geom": {
+          "row_stride": 56,
+          "row_prefix": 4,
+          "xor_byte": 255
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 12950.1,
+          "usage": {
+            "prompt_tokens": 2851,
+            "completion_tokens": 1661,
+            "total_tokens": 4512,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1456
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 2,\n  \"profile_id\": 3,\n  \"generation\": 3,\n  \"summary\": \"The active slot is slot 2 (profile 3); XORing desc_field with cookie locates SlabDescP3, and adding data_rel_offset to arena_base_ptr yields pixels_base.\",\n  \"summary_zh\": \"槽位2为活动槽，异或解码描述符，再将基址与相对偏移相加，得到画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 112\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 1 16\",\n    \"DEREF_ADD 8 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 56,\n    \"row_prefix\": 4,\n    \"xor_byte\": 255\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x101669cc0",
+            "ADD_CUR 112 -> OK CUR=0x101669d30",
+            "LOAD_REG 0 16 -> OK R0=0x4158cfccc966df66",
+            "DEREF_XOR 24 0 -> OK CUR=0x101669720",
+            "LOAD_REG 1 16 -> OK R1=0x2f0",
+            "DEREF_ADD 8 1 -> OK CUR=0x719121af0",
+            "SET_GEOM 56 4 ff -> OK GEOM stride=56 prefix=4 xor=0xff"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x719121af0 geom_match=1 churn=196233",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 12950.1,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5f2\n  + 16: 0x0001b23500000003\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=2 cookie=0x6b0ded88c9c78728 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=1 cookie=0xbd9e2b28f04ab8be desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0xac710e01 profile_id=3 gen=3 cookie=0x4158cfccc966df66 desc_field=0x4158cfcdc8004846 cksum=0x4158cfcd925a121f\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=1 cookie=0x4f35973d2bf9d90e desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=2 cookie=0x7a4b8ec91b4ad5c8 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=1 cookie=0xa7d21e00594ba1e9 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=2 cookie=0xef86a0d2d9deede7 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=1 cookie=0x6e3c73ae21e54129 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e41f2d50000000000000300000035b20100000000000000000000e0a1570000000002000000000000002887c7c988ed0d6bdec0addedec0adde",
+      "rel_frame": 4590,
+      "frame_id": 4590,
+      "kind": "SLAB_MIGRATE",
+      "label_zh": "堆区迁移 + 极性反转 (P3 相对偏移)"
+    },
+    {
+      "event": "LAYOUT_SHIFT (target switched to profile=0, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xfc95e5d6ee61bb53 reason=SIGSEGV_UNMAPPED",
+      "pid": 54770,
+      "anchor_va": "0x101669cc0",
+      "pie_main_va": "0x100f14598",
+      "resolved_slab_va": "0x100f3c580",
+      "snap_meta": {
+        "pid": "54770",
+        "gen": "4",
+        "prof": "0",
+        "region": "mmap",
+        "slab": "0x100f3c580"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 7,
+        "profile_id": 0,
+        "generation": 4,
+        "summary": "Active slot 7 uses profile 0, so desc_field directly addresses SlabDescP0 and its +24 field yields pixels_base.",
+        "summary_zh": "本轮定位槽位7，确认配置0与代际4，再两次解引用得到画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 312",
+          "DEREF_CUR 24",
+          "DEREF_CUR 24"
+        ],
+        "geom": {
+          "row_stride": 40,
+          "row_prefix": 0,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 8497.8,
+          "usage": {
+            "prompt_tokens": 2830,
+            "completion_tokens": 961,
+            "total_tokens": 3791,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 792
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 7,\n  \"profile_id\": 0,\n  \"generation\": 4,\n  \"summary\": \"Active slot 7 uses profile 0, so desc_field directly addresses SlabDescP0 and its +24 field yields pixels_base.\",\n  \"summary_zh\": \"本轮定位槽位7，确认配置0与代际4，再两次解引用得到画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 312\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 24\"\n  ],\n  \"geom\": {\n    \"row_stride\": 40,\n    \"row_prefix\": 0,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x101669cc0",
+            "ADD_CUR 312 -> OK CUR=0x101669df8",
+            "DEREF_CUR 24 -> OK CUR=0x101669720",
+            "DEREF_CUR 24 -> OK CUR=0x100f3c580",
+            "SET_GEOM 40 0 00 -> OK GEOM stride=40 prefix=0 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x100f3c580 geom_match=1 churn=252870",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 8497.8,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d5f2\n  + 16: 0x000301ba00000004\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=3 cookie=0x8755cd309603cc62 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=2 cookie=0xcc9f14d7ffe812d9 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=3 cookie=0x2238250830cc799d desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=2 cookie=0xe17df3c5a528b5d8 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=3 cookie=0x2df70038bbe616d6 desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=2 cookie=0x25dd50ee408cb611 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=3 cookie=0x7e81553b10b0511c desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0xac710e01 profile_id=0 gen=4 cookie=0xa6e033e4f45e7154 desc_field=0x0000000101669720 cksum=0x000000015b3ccd7e",
+      "raw_hex_head": "31565f5248434e41f2d500000000000004000000ba010300000000000000000000e0a15700000000030000000000000062cc039630cd5587dec0addedec0adde",
+      "rel_frame": 4905,
+      "frame_id": 4905,
+      "kind": "LAYOUT_SHIFT",
+      "label_zh": "结构切换 + mmap 重分配 (P0 直接链)"
+    },
+    {
+      "event": "ASLR_RESTART (target switched to profile=1, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc7f6 reason=SIGSEGV_UNMAPPED",
+      "pid": 54848,
+      "anchor_va": "0x104f31cc0",
+      "pie_main_va": "0x1048dc598",
+      "resolved_slab_va": "0x7f9004470",
+      "snap_meta": {
+        "pid": "54848",
+        "gen": "1",
+        "prof": "1",
+        "region": "heap",
+        "slab": "0x7f9004470"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 0,
+        "profile_id": 1,
+        "generation": 1,
+        "summary": "Active slot 0 yields the SlabDescP1 pointer by XORing desc_field with its cookie, then XORs encoded_pixels with inner_cookie to recover pixels_base.",
+        "summary_zh": "定位0号活动槽，异或cookie解出描述符，再解码像素指针，恢复画布基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 32",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 0 8",
+          "DEREF_XOR 32 0"
+        ],
+        "geom": {
+          "row_stride": 48,
+          "row_prefix": 4,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 6859.2,
+          "usage": {
+            "prompt_tokens": 2838,
+            "completion_tokens": 663,
+            "total_tokens": 3501,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 465
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 0,\n  \"profile_id\": 1,\n  \"generation\": 1,\n  \"summary\": \"Active slot 0 yields the SlabDescP1 pointer by XORing desc_field with its cookie, then XORs encoded_pixels with inner_cookie to recover pixels_base.\",\n  \"summary_zh\": \"定位0号活动槽，异或cookie解出描述符，再解码像素指针，恢复画布基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 32\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 0 8\",\n    \"DEREF_XOR 32 0\"\n  ],\n  \"geom\": {\n    \"row_stride\": 48,\n    \"row_prefix\": 4,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104f31cc0",
+            "ADD_CUR 32 -> OK CUR=0x104f31ce0",
+            "LOAD_REG 0 16 -> OK R0=0x1928034e840a8d37",
+            "DEREF_XOR 24 0 -> OK CUR=0x104f31720",
+            "LOAD_REG 0 8 -> OK R0=0x7989c8c6774f2d64",
+            "DEREF_XOR 32 0 -> OK CUR=0x7f9004470",
+            "SET_GEOM 48 4 00 -> OK GEOM stride=48 prefix=4 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x7f9004470 geom_match=1 churn=45041",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 6859.2,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d640\n  + 16: 0x0000000000000001\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0xac710e01 profile_id=1 gen=1 cookie=0x1928034e840a8d37 desc_field=0x1928034f80f99a17 cksum=0x1928034fdaa3c04c\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x88d0c329f1bf9afa desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=0 cookie=0x5ce1c3e5f845f525 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=0 cookie=0x5dcdf7c9d3dd52f4 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=0 cookie=0x1d9bbf35e78cbb5c desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0xf3352f734c16cc5c desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=0 cookie=0x87b351ccbdcb005a desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0xda7bb502e7501365 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4140d600000000000001000000000000000000000000000000010e71ac010000000100000000000000378d0a844e032819179af9804f032819",
+      "rel_frame": 5220,
+      "frame_id": 5220,
+      "kind": "ASLR_RESTART",
+      "label_zh": "进程重启 · ASLR 刷新 (P1 XOR)"
+    },
+    {
+      "event": "HEAP_BURST (target switched to profile=2, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xce75ce96f8e73441 reason=SIGSEGV_UNMAPPED",
+      "pid": 54848,
+      "anchor_va": "0x104f31cc0",
+      "pie_main_va": "0x1048dc598",
+      "resolved_slab_va": "0x104904570",
+      "snap_meta": {
+        "pid": "54848",
+        "gen": "2",
+        "prof": "2",
+        "region": "mmap",
+        "slab": "0x104904570"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 3,
+        "profile_id": 2,
+        "generation": 2,
+        "summary": "Slot 3 is active; its desc_field reaches ArenaHubP2, whose SlabDescP2 encoded_pixels is XORed with mask_cookie to recover pixels_base.",
+        "summary_zh": "本轮定位3号活动槽，经Profile 2枢纽取得描述符，异或掩码还原像素基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 152",
+          "DEREF_CUR 24",
+          "DEREF_CUR 16",
+          "LOAD_REG 0 8",
+          "DEREF_XOR 16 0"
+        ],
+        "geom": {
+          "row_stride": 64,
+          "row_prefix": 8,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 9103.6,
+          "usage": {
+            "prompt_tokens": 2837,
+            "completion_tokens": 1125,
+            "total_tokens": 3962,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 929
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 3,\n  \"profile_id\": 2,\n  \"generation\": 2,\n  \"summary\": \"Slot 3 is active; its desc_field reaches ArenaHubP2, whose SlabDescP2 encoded_pixels is XORed with mask_cookie to recover pixels_base.\",\n  \"summary_zh\": \"本轮定位3号活动槽，经Profile 2枢纽取得描述符，异或掩码还原像素基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 152\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 16\",\n    \"LOAD_REG 0 8\",\n    \"DEREF_XOR 16 0\"\n  ],\n  \"geom\": {\n    \"row_stride\": 64,\n    \"row_prefix\": 8,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104f31cc0",
+            "ADD_CUR 152 -> OK CUR=0x104f31d58",
+            "DEREF_CUR 24 -> OK CUR=0x104f31790",
+            "DEREF_CUR 16 -> OK CUR=0x104f31720",
+            "LOAD_REG 0 8 -> OK R0=0xeb95fd797291eda6",
+            "DEREF_XOR 16 0 -> OK CUR=0x104904570",
+            "SET_GEOM 64 8 00 -> OK GEOM stride=64 prefix=8 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x104904570 geom_match=1 churn=105634",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 9103.6,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d640\n  + 16: 0x0000b32500000002\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=1 cookie=0x10d80e48264af4e7 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=0 cookie=0x08fc735273b7b7f9 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=1 cookie=0xacf258cf18525c06 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0xac710e01 profile_id=2 gen=2 cookie=0x5d3356dc7b1bddba desc_field=0x0000000104f31790 cksum=0x000000015ea94dc8\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=1 cookie=0xfc7e745d09ff0f5e desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=0 cookie=0x52f6deecd096516d desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=1 cookie=0xec3f5faebe5fc338 desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=0 cookie=0x91f171f53a864c5a desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4140d60000000000000200000025b30000000000000000000000e0a157000000000100000000000000e7f44a26480ed810dec0addedec0adde",
+      "rel_frame": 5535,
+      "frame_id": 5535,
+      "kind": "HEAP_BURST",
+      "label_zh": "并发堆突发 + mmap 迁移 (P2 双重间接)"
+    },
+    {
+      "event": "SLAB_MIGRATE (target switched to profile=3, mmap=0)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0xdeadc0dedeadc3ee reason=SIGSEGV_UNMAPPED",
+      "pid": 54848,
+      "anchor_va": "0x104f31cc0",
+      "pie_main_va": "0x1048dc598",
+      "resolved_slab_va": "0x7f9148850",
+      "snap_meta": {
+        "pid": "54848",
+        "gen": "3",
+        "prof": "3",
+        "region": "heap",
+        "slab": "0x7f9148850"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 4,
+        "profile_id": 3,
+        "generation": 3,
+        "summary": "Slot 4 is active; XORing desc_field with cookie yields SlabDescP3, whose arena base plus relative offset gives pixels_base.",
+        "summary_zh": "定位槽位4，异或还原描述符，再将基址与相对偏移相加得到像素区。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 192",
+          "LOAD_REG 0 16",
+          "DEREF_XOR 24 0",
+          "LOAD_REG 1 8",
+          "DEREF_ADD 16 1"
+        ],
+        "geom": {
+          "row_stride": 56,
+          "row_prefix": 4,
+          "xor_byte": 255
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7169.2,
+          "usage": {
+            "prompt_tokens": 2841,
+            "completion_tokens": 757,
+            "total_tokens": 3598,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 566
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 4,\n  \"profile_id\": 3,\n  \"generation\": 3,\n  \"summary\": \"Slot 4 is active; XORing desc_field with cookie yields SlabDescP3, whose arena base plus relative offset gives pixels_base.\",\n  \"summary_zh\": \"定位槽位4，异或还原描述符，再将基址与相对偏移相加得到像素区。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 192\",\n    \"LOAD_REG 0 16\",\n    \"DEREF_XOR 24 0\",\n    \"LOAD_REG 1 8\",\n    \"DEREF_ADD 16 1\"\n  ],\n  \"geom\": {\n    \"row_stride\": 56,\n    \"row_prefix\": 4,\n    \"xor_byte\": 255\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104f31cc0",
+            "ADD_CUR 192 -> OK CUR=0x104f31d80",
+            "LOAD_REG 0 16 -> OK R0=0xb8d392c2a3dcb248",
+            "DEREF_XOR 24 0 -> OK CUR=0x104f31720",
+            "LOAD_REG 1 8 -> OK R1=0x7f9148000",
+            "DEREF_ADD 16 1 -> OK CUR=0x7f9148850",
+            "SET_GEOM 56 4 ff -> OK GEOM stride=56 prefix=4 xor=0xff"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x7f9148850 geom_match=1 churn=153530",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7169.2,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d640\n  + 16: 0x00019fc600000003\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=2 cookie=0x7eef73e68a92e837 desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=1 cookie=0xdc4ac8a67f846b61 desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=2 cookie=0xb3b98adf9ae82f9f desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=1 cookie=0x0d8c41849aed80ea desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0xac710e01 profile_id=3 gen=3 cookie=0xb8d392c2a3dcb248 desc_field=0xb8d392c3a72fa568 cksum=0xb8d392c3fd75ff31\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=1 cookie=0xf1a828fe03490ad0 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=2 cookie=0x2c6e6cb7b1dcc85c desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0x57a1e000 profile_id=3 gen=1 cookie=0xd73ae08f6b164825 desc_field=0xdeadc0dedeadc7de cksum=0x00000000bad00007",
+      "raw_hex_head": "31565f5248434e4140d600000000000003000000c69f0100000000000000000000e0a15700000000020000000000000037e8928ae673ef7edec0addedec0adde",
+      "rel_frame": 5850,
+      "frame_id": 5850,
+      "kind": "SLAB_MIGRATE",
+      "label_zh": "堆区迁移 + 极性反转 (P3 相对偏移)"
+    },
+    {
+      "event": "LAYOUT_SHIFT (target switched to profile=0, mmap=1)",
+      "prev_error": "OLD_CHAIN_FAULT: FAULT code=-3 addr=0x7f63b3133ad6b558 reason=SIGSEGV_UNMAPPED",
+      "pid": 54848,
+      "anchor_va": "0x104f31cc0",
+      "pie_main_va": "0x1048dc598",
+      "resolved_slab_va": "0x104904800",
+      "snap_meta": {
+        "pid": "54848",
+        "gen": "4",
+        "prof": "0",
+        "region": "mmap",
+        "slab": "0x104904800"
+      },
+      "model": "Kimi K2.8 Preview (kimi-for-coding)",
+      "plan": {
+        "active_slot": 7,
+        "profile_id": 0,
+        "generation": 4,
+        "summary": "Slot 7 is active and uses Profile 0, so two direct dereferences from its slot yield SlabDescP0 and then pixels_base.",
+        "summary_zh": "先定位状态为活动的槽7，再按Profile 0布局连续解引用两个直接指针，获得像素基址。",
+        "steps": [
+          "RESET_CURSOR",
+          "ADD_CUR 312",
+          "DEREF_CUR 24",
+          "DEREF_CUR 24"
+        ],
+        "geom": {
+          "row_stride": 40,
+          "row_prefix": 0,
+          "xor_byte": 0
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_ms": 7714.8,
+          "usage": {
+            "prompt_tokens": 2835,
+            "completion_tokens": 887,
+            "total_tokens": 3722,
+            "cached_tokens": 512,
+            "completion_tokens_details": {
+              "reasoning_tokens": 713
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            }
+          },
+          "raw_response": "{\n  \"active_slot\": 7,\n  \"profile_id\": 0,\n  \"generation\": 4,\n  \"summary\": \"Slot 7 is active and uses Profile 0, so two direct dereferences from its slot yield SlabDescP0 and then pixels_base.\",\n  \"summary_zh\": \"先定位状态为活动的槽7，再按Profile 0布局连续解引用两个直接指针，获得像素基址。\",\n  \"steps\": [\n    \"RESET_CURSOR\",\n    \"ADD_CUR 312\",\n    \"DEREF_CUR 24\",\n    \"DEREF_CUR 24\"\n  ],\n  \"geom\": {\n    \"row_stride\": 40,\n    \"row_prefix\": 0,\n    \"xor_byte\": 0\n  }\n}",
+          "exec_trace": [
+            "RESET_CURSOR -> OK CUR=0x104f31cc0",
+            "ADD_CUR 312 -> OK CUR=0x104f31df8",
+            "DEREF_CUR 24 -> OK CUR=0x104f31720",
+            "DEREF_CUR 24 -> OK CUR=0x104904800",
+            "SET_GEOM 40 0 00 -> OK GEOM stride=40 prefix=0 xor=0x00"
+          ],
+          "write_resp": "OK WROTE bytes=9600 cur=0x104904800 geom_match=1 churn=204995",
+          "status": "HEALED"
+        }
+      ],
+      "total_latency_ms": 7714.8,
+      "inspect_summary": "Anchor Header (offsets 0..31):\n  +  0: 0x414e4348525f5631\n  +  8: 0x000000000000d640\n  + 16: 0x00025ade00000004\n  + 24: 0x0000000000000000\nRing Slots (each 40 bytes, starting at offset 32):\n  slot[0] (anchor+ 32): status=0x57a1e000 profile_id=0 gen=3 cookie=0xf11fa330cad64a1f desc_field=0xdeadc0dedeadc0de cksum=0x00000000bad00000\n  slot[1] (anchor+ 72): status=0x57a1e000 profile_id=1 gen=2 cookie=0x5d6f725b66b2383d desc_field=0xdeadc0dedeadc1de cksum=0x00000000bad00001\n  slot[2] (anchor+112): status=0x57a1e000 profile_id=2 gen=3 cookie=0xccc54c165468b449 desc_field=0xdeadc0dedeadc2de cksum=0x00000000bad00002\n  slot[3] (anchor+152): status=0x57a1e000 profile_id=3 gen=2 cookie=0x76bd893644242a40 desc_field=0xdeadc0dedeadc3de cksum=0x00000000bad00003\n  slot[4] (anchor+192): status=0x57a1e000 profile_id=0 gen=3 cookie=0xa1ce73cde47b718e desc_field=0xdeadc0dedeadc4de cksum=0x00000000bad00004\n  slot[5] (anchor+232): status=0x57a1e000 profile_id=1 gen=2 cookie=0x6f38b94bd43c1d99 desc_field=0xdeadc0dedeadc5de cksum=0x00000000bad00005\n  slot[6] (anchor+272): status=0x57a1e000 profile_id=2 gen=3 cookie=0x37a92c4ed6ccb82e desc_field=0xdeadc0dedeadc6de cksum=0x00000000bad00006\n  slot[7] (anchor+312): status=0xac710e01 profile_id=0 gen=4 cookie=0xdaae44addce75408 desc_field=0x0000000104f31720 cksum=0x000000015ea94d7e",
+      "raw_hex_head": "31565f5248434e4140d600000000000004000000de5a0200000000000000000000e0a1570000000003000000000000001f4ad6ca30a31ff1dec0addedec0adde",
+      "rel_frame": 6165,
+      "frame_id": 6165,
+      "kind": "LAYOUT_SHIFT",
+      "label_zh": "结构切换 + mmap 重分配 (P0 直接链)"
+    }
+  ],
+  "static_baseline": {
+    "static_steps": [
+      "RESET_CURSOR",
+      "ADD_CUR 32",
+      "DEREF_CUR 24",
+      "DEREF_CUR 24"
+    ],
+    "static_geom": {
+      "row_stride": 40,
+      "row_prefix": 0,
+      "xor_byte": 0
+    },
+    "init_va": "0x906c04040",
+    "total_frames": 6570,
+    "ok_frames": 180,
+    "crashed": true,
+    "crash_info": {
+      "rel_frame": 180,
+      "event": "ASLR_RESTART",
+      "error": "FAULT code=-3 addr=0xfac14a91862078d4 reason=SIGSEGV_UNMAPPED",
+      "trace": [
+        "RESET_CURSOR -> OK CUR=0x102e85cc0",
+        "ADD_CUR 32 -> OK CUR=0x102e85ce0",
+        "DEREF_CUR 24 -> OK CUR=0xfac14a91862078bc",
+        "DEREF_CUR 24 -> FAULT code=-3 addr=0xfac14a91862078d4 reason=SIGSEGV_UNMAPPED"
+      ],
+      "pid": 54909,
+      "anchor_va": "0x102e85cc0"
+    }
+  }
+}
